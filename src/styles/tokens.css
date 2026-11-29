@@ -1,0 +1,113 @@
+/*
+  Eunoia design tokens
+  --------------------
+  One place for colour, type and spacing. The landing page reads everything
+  from here, and the app and admin can import this same file so all three
+  stay visually identical.
+*/
+
+:root {
+  /* Surfaces: warm paper, not clinical white */
+  --paper:    #F4EFE6;
+  --paper-2:  #EAE3D6;
+  --card:     #FBF8F2;
+
+  /* Text */
+  --ink:      #1A1520;
+  --ink-2:    #4A4352;
+  --ink-3:    #6A6272;
+
+  /* Lines */
+  --line:      rgba(26, 21, 32, 0.16);
+  --line-soft: rgba(26, 21, 32, 0.09);
+
+  /* Eunoia plum: the logo dot, links, focus */
+  --accent:      #5E4B8B;
+  --accent-soft: #E4DBF3;
+  --accent-ring: rgba(94, 75, 139, 0.3);
+  --on-accent:   #FFFFFF;
+
+  /* Deep panel (call to action, breathing) */
+  --deep:      #241A3C;
+  --on-deep:   #F4EFE6;
+  --on-deep-2: rgba(244, 239, 230, 0.72);
+
+  /* Mood colours. Flat, saturated, used as whole panels. They never change
+     with the theme, and text on them is always --on-tone. */
+  --lilac:  #CBBDF3;
+  --coral:  #F26B4F;
+  --butter: #F5D56E;
+  --sage:   #B7D8C4;
+  --aqua:   #A8D4D6;
+  --peach:  #F6C3A0;
+  --stone:  #D3CCC2;
+  --on-tone: #1A1520;
+
+  --danger: #A8352B;
+
+  /* Type: a soft, high-contrast serif for voice; a friendly sans for small interface text */
+  --font-serif: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans:  'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text:    clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  --text-sm: 0.9375rem;
+  --display: clamp(3.4rem, 1rem + 8.2vw, 8.25rem);
+  --h2:      clamp(2.5rem, 1.2rem + 4.6vw, 5.25rem);
+  --h3:      clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+
+  /* Layout */
+  --container: 1200px;
+  --gutter:    clamp(1.25rem, 4.5vw, 3rem);
+  --section-y: clamp(5rem, 10vw, 9rem);
+  --radius:    14px;
+  --r-lg:      28px;
+  --r-xl:      40px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper:    #15111A;
+    --paper-2:  #1D1824;
+    --card:     #231D2B;
+
+    --ink:      #F3ECE2;
+    --ink-2:    #CFC6D6;
+    --ink-3:    #A399AD;
+
+    --line:      rgba(243, 236, 226, 0.18);
+    --line-soft: rgba(243, 236, 226, 0.1);
+
+    --accent:      #BBA9F2;
+    --accent-soft: #2E2547;
+    --accent-ring: rgba(187, 169, 242, 0.34);
+    --on-accent:   #15111A;
+
+    --deep: #2B2147;
+
+    --danger: #F08C80;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --paper:    #15111A;
+  --paper-2:  #1D1824;
+  --card:     #231D2B;
+
+  --ink:      #F3ECE2;
+  --ink-2:    #CFC6D6;
+  --ink-3:    #A399AD;
+
+  --line:      rgba(243, 236, 226, 0.18);
+  --line-soft: rgba(243, 236, 226, 0.1);
+
+  --accent:      #BBA9F2;
+  --accent-soft: #2E2547;
+  --accent-ring: rgba(187, 169, 242, 0.34);
+  --on-accent:   #15111A;
+
+  --deep: #2B2147;
+
+  --danger: #F08C80;
+  color-scheme: dark;
+}

@@ -1,0 +1,190 @@
+.phone {
+  width: 100%;
+  max-width: 21rem;
+  margin-inline: auto;
+  padding: 0.5rem;
+  border-radius: 2.75rem;
+  background: #17161C;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 40px 80px -30px rgba(23, 22, 28, 0.45);
+}
+
+.phone__screen {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.5rem 1.25rem 1rem;
+  border-radius: 2.25rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.phone__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.phone__brand {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+}
+.phone__sos {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--danger);
+  border-radius: 999px;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--danger);
+}
+
+.phone__q {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  max-width: 14ch;
+}
+
+.phone__moods {
+  display: flex;
+  justify-content: space-between;
+}
+.phone__moods li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+.phone__mood-dot {
+  display: grid;
+  place-items: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.phone__mood-label {
+  font-size: 0.6875rem;
+  color: var(--ink-3);
+}
+.phone__moods .is-active .phone__mood-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.phone__moods .is-active .phone__mood-label {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.phone__card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.1rem 1.1rem 1.15rem;
+  border-radius: 1.25rem;
+  background: var(--band);
+  color: var(--band-ink);
+  border: 1px solid var(--band-line);
+}
+.phone__card-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  max-width: 62%;
+}
+.phone__card-label {
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--band-ink-2);
+}
+.phone__card-text {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.phone__card-btn {
+  margin-top: 0.25rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--band-ink);
+  color: var(--band);
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.phone__ring {
+  position: absolute;
+  right: -1.5rem;
+  top: 50%;
+  width: 8.5rem;
+  height: 8.5rem;
+  margin-top: -4.25rem;
+  stroke: var(--accent-on-band);
+  stroke-width: 1;
+}
+.phone__ring circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: breathe 8s ease-in-out infinite;
+}
+.phone__ring circle:nth-child(1) { opacity: 0.9;  animation-delay: 0s; }
+.phone__ring circle:nth-child(2) { opacity: 0.55; animation-delay: 0.25s; }
+.phone__ring circle:nth-child(3) { opacity: 0.25; animation-delay: 0.5s; }
+
+@keyframes breathe {
+  0%, 100% { transform: scale(0.82); }
+  50%      { transform: scale(1.08); }
+}
+
+.phone__tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.phone__tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--card);
+}
+.phone__tile svg { margin-bottom: 0.45rem; color: var(--accent); }
+.phone__tile strong { font-size: 0.8125rem; font-weight: 500; }
+.phone__tile span  { font-size: 0.6875rem; color: var(--ink-3); }
+
+.phone__tabs {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.6875rem;
+  color: var(--ink-3);
+}
+.phone__tabs .is-active {
+  color: var(--ink);
+  font-weight: 500;
+  position: relative;
+}
+.phone__tabs .is-active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -0.45rem;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--accent);
+}

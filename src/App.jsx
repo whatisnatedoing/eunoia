@@ -1,27 +1,27 @@
 import Nav from './components/Nav'
 import Hero from './components/Hero'
-import Marquee from './components/Marquee'
 import Features from './components/Features'
-import ManifestoStrip from './components/ManifestoStrip'
 import EmotionShowcase from './components/EmotionShowcase'
+import Breathe from './components/Breathe'
 import HowItWorks from './components/HowItWorks'
+import Note from './components/Note'
 import Waitlist from './components/Waitlist'
 import Footer from './components/Footer'
 
 export default function App() {
   return (
-    <div>
+    <>
       <Nav />
       <main>
         <Hero />
-        <Marquee />
         <Features />
-        <ManifestoStrip />
         <EmotionShowcase />
+        <Breathe />
         <HowItWorks />
+        <Note />
         <Waitlist />
       </main>
       <Footer />
-    </div>
+    </>
   )
 }
