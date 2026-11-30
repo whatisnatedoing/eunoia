@@ -1,0 +1,44 @@
+.how__head h2 { margin-top: 1.25rem; }
+.how__intro {
+  margin-top: 1.25rem;
+  max-width: 28em;
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+  color: var(--ink-2);
+}
+
+.how__list {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.how__item {
+  position: relative;
+  padding-top: 2rem;
+  border-top: 1.5px solid var(--ink);
+}
+.how__item::before {
+  content: '';
+  position: absolute;
+  top: -0.4rem;
+  left: 0;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.how__item h3 {
+  font-size: clamp(1.9rem, 1.3rem + 1.8vw, 2.9rem);
+  line-height: 1.02;
+  color: var(--accent);
+}
+.how__item p {
+  margin-top: 1.25rem;
+  max-width: 24em;
+  color: var(--ink-2);
+}
+
+@media (max-width: 860px) {
+  .how__list { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+}

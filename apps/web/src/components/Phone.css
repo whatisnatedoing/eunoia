@@ -1,0 +1,131 @@
+/* The phone is a product shot, so it keeps its own light colours in every theme. */
+.phone {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 19rem);
+  padding: 0.55rem;
+  border-radius: 3rem;
+  background: #1A1520;
+  box-shadow: 0 40px 70px -28px rgba(26, 21, 32, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  font-family: var(--font-sans);
+  font-variation-settings: normal;
+}
+
+.phone__screen {
+  display: flex;
+  flex-direction: column;
+  height: 35.5rem;
+  border-radius: 2.5rem;
+  background: #FBF8F2;
+  color: #1A1520;
+  overflow: hidden;
+}
+
+.phone__head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem 0.85rem;
+  border-bottom: 1px solid rgba(26, 21, 32, 0.08);
+}
+.phone__mark { width: 1.35rem; height: 1.35rem; color: #5E4B8B; }
+.phone__name { font-family: var(--font-serif); font-variation-settings: 'SOFT' 100; font-size: 1.15rem; font-weight: 420; }
+
+.phone__chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem 0.9rem;
+  overflow: hidden;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 0.7rem 0.95rem;
+  border-radius: 1.2rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  animation: pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.bubble--me  { align-self: flex-end;  background: #1A1520; color: #FBF8F2; border-bottom-right-radius: 0.35rem; }
+.bubble--bot { align-self: flex-start; background: #EDE6DA; border-bottom-left-radius: 0.35rem; }
+
+.bubble--typing { display: inline-flex; gap: 0.3rem; padding: 0.9rem 1rem; }
+.bubble--typing i {
+  width: 0.4rem; height: 0.4rem; border-radius: 50%; background: #6A6272;
+  animation: dot 1s ease-in-out infinite;
+}
+.bubble--typing i:nth-child(2) { animation-delay: 0.15s; }
+.bubble--typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes dot { 0%, 100% { opacity: 0.3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+
+.choices { display: flex; flex-wrap: wrap; gap: 0.45rem; animation: pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.choice {
+  padding: 0.5rem 0.85rem;
+  border: 1px solid rgba(26, 21, 32, 0.22);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: background 0.4s, color 0.4s, opacity 0.4s;
+}
+.choices--picked .choice { opacity: 0.45; }
+.choices--picked .choice--on { opacity: 1; background: #5E4B8B; border-color: #5E4B8B; color: #fff; }
+
+.breath {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.3rem;
+  padding: 0.9rem 1rem;
+  border-radius: 1.2rem;
+  background: #CBBDF3;
+  animation: pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.breath__ring {
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: #5E4B8B;
+  animation: breathe 5s ease-in-out infinite;
+}
+.breath__text { font-family: var(--font-serif); font-variation-settings: 'SOFT' 100; font-size: 1.15rem; }
+@keyframes breathe { 0%, 100% { transform: scale(0.6); } 50% { transform: scale(1); } }
+
+.phone__input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 0.8rem 0.9rem;
+  padding: 0.35rem 0.35rem 0.35rem 1rem;
+  border: 1px solid rgba(26, 21, 32, 0.14);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: #6A6272;
+}
+.phone__mic {
+  position: relative;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: #5E4B8B;
+}
+.phone__mic::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 0.5rem;
+  height: 0.9rem;
+  border-radius: 0.3rem;
+  background: #fff;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}

@@ -1,0 +1,70 @@
+.mood {
+  padding-block: var(--section-y);
+  background: var(--mood);
+  color: var(--on-tone);
+  transition: background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mood .eyebrow { color: var(--on-tone); }
+.mood .eyebrow::before { background: var(--on-tone); }
+
+.mood__head h2 { margin-top: 1.25rem; }
+.mood__sub {
+  margin-top: 1.25rem;
+  max-width: 28em;
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+  opacity: 0.8;
+}
+
+.mood__picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+.mood__btn {
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border: 1.5px solid var(--on-tone);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--on-tone);
+  font-family: var(--font-serif);
+  font-variation-settings: 'SOFT' 100;
+  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.6rem);
+  letter-spacing: -0.02em;
+  transition: background 0.25s, color 0.25s, transform 0.25s;
+}
+.mood__btn:hover { background: color-mix(in srgb, var(--on-tone) 12%, transparent); }
+.mood__btn[aria-pressed='true'] { background: var(--on-tone); color: var(--mood); }
+.mood__btn:active { transform: scale(0.97); }
+.mood :focus-visible { outline-color: var(--on-tone); }
+
+.wave { margin-block: clamp(2rem, 5vw, 3.5rem); }
+.wave svg { width: 100%; height: clamp(6rem, 14vw, 9.5rem); overflow: visible; }
+.wave path {
+  fill: none;
+  stroke: var(--on-tone);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.mood__reply { max-width: 40rem; }
+.mood__text {
+  min-height: 4.5em;
+  font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+.mood__suggest {
+  margin-top: 1.5rem;
+  font-family: var(--font-sans);
+  font-variation-settings: normal;
+  font-size: 1.0625rem;
+}
+.mood__suggest strong { font-weight: 650; }
+
+@media (max-width: 640px) {
+  .mood__text { min-height: 6.5em; }
+}

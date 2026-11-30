@@ -1,0 +1,46 @@
+.waitlist { padding-bottom: var(--section-y); }
+
+.cta {
+  position: relative;
+  padding: clamp(2rem, 6vw, 5.5rem) clamp(1.5rem, 5vw, 5rem) 0;
+  border-radius: var(--r-xl);
+  background: var(--deep);
+  color: var(--on-deep);
+  overflow: hidden;
+}
+
+.cta__body { position: relative; z-index: 1; max-width: 46rem; }
+.cta h2 { font-size: clamp(2.75rem, 1.2rem + 5.6vw, 6.25rem); line-height: 0.94; letter-spacing: -0.045em; }
+.cta__text {
+  margin-top: 1.5rem;
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem);
+  color: var(--on-deep-2);
+}
+.cta__form { max-width: 34rem; margin-top: 2rem; }
+
+.cta__perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 2rem;
+  font-family: var(--font-sans);
+  font-variation-settings: normal;
+  font-size: 0.9375rem;
+}
+.cta__perks li {
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(244, 239, 230, 0.28);
+  border-radius: 999px;
+}
+
+/* The big drawn line runs along the bottom of the panel */
+.cta__line {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  margin-inline: calc(var(--gutter) * -0.6);
+  padding-bottom: clamp(1rem, 3vw, 2rem);
+}
+.cta__line .scribble__line { stroke: var(--lilac); stroke-width: 3; animation: none; stroke-dashoffset: 1; }
+.cta.in .cta__line .scribble__line { animation: draw 4.5s cubic-bezier(0.45, 0.05, 0.25, 1) 0.4s forwards; }
+@media (max-width: 640px) {
+  .cta__line .scribble__line { stroke-width: 5; }
+}
