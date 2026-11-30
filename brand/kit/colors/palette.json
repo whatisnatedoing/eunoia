@@ -1,0 +1,116 @@
+{
+  "core": [
+    {
+      "name": "Plum",
+      "hex": "#5E4B8B",
+      "rgb": [
+        94,
+        75,
+        139
+      ],
+      "use": "Logo dot, links, focus. The brand colour."
+    },
+    {
+      "name": "Ink",
+      "hex": "#1A1520",
+      "rgb": [
+        26,
+        21,
+        32
+      ],
+      "use": "Text and the wordmark on light backgrounds."
+    },
+    {
+      "name": "Paper",
+      "hex": "#F4EFE6",
+      "rgb": [
+        244,
+        239,
+        230
+      ],
+      "use": "Page background. Warm, never pure white."
+    },
+    {
+      "name": "Deep",
+      "hex": "#241A3C",
+      "rgb": [
+        36,
+        26,
+        60
+      ],
+      "use": "Dark panels and the dark app icon."
+    }
+  ],
+  "mood": [
+    {
+      "name": "Lilac",
+      "hex": "#CBBDF3",
+      "rgb": [
+        203,
+        189,
+        243
+      ],
+      "use": "Calm, anxious. Also hero and highlights."
+    },
+    {
+      "name": "Coral",
+      "hex": "#F26B4F",
+      "rgb": [
+        242,
+        107,
+        79
+      ],
+      "use": "Overwhelmed. Use as a block, not for small text."
+    },
+    {
+      "name": "Butter",
+      "hex": "#F5D56E",
+      "rgb": [
+        245,
+        213,
+        110
+      ],
+      "use": "Hopeful."
+    },
+    {
+      "name": "Sage",
+      "hex": "#B7D8C4",
+      "rgb": [
+        183,
+        216,
+        196
+      ],
+      "use": "Patterns, growth."
+    },
+    {
+      "name": "Aqua",
+      "hex": "#A8D4D6",
+      "rgb": [
+        168,
+        212,
+        214
+      ],
+      "use": "Calm, quick exercises."
+    },
+    {
+      "name": "Peach",
+      "hex": "#F6C3A0",
+      "rgb": [
+        246,
+        195,
+        160
+      ],
+      "use": "Goals."
+    },
+    {
+      "name": "Stone",
+      "hex": "#D3CCC2",
+      "rgb": [
+        211,
+        204,
+        194
+      ],
+      "use": "Drained, neutral."
+    }
+  ]
+}

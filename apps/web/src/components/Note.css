@@ -1,0 +1,28 @@
+.note { padding-bottom: var(--section-y); }
+
+.note__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(1.75rem, 5vw, 4.5rem);
+  border-radius: var(--r-xl);
+  background: var(--paper-2);
+}
+.note__label {
+  grid-column: 1 / -1;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+}
+.note__big {
+  font-size: clamp(2.25rem, 1.3rem + 3.6vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.note__small { display: grid; gap: 1rem; align-content: end; color: var(--ink-2); font-size: 1.0625rem; }
+
+@media (max-width: 860px) {
+  .note__card { grid-template-columns: minmax(0, 1fr); }
+}

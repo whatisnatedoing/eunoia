@@ -1,0 +1,129 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2 {
+  font-family: var(--font-serif);
+  font-weight: 380;
+  font-variation-settings: 'SOFT' 100;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); margin-bottom: 1.5rem; }
+h2 { font-size: 1.5rem; }
+em { font-style: italic; }
+code { font-size: 0.875em; background: var(--paper-2); padding: 0.1em 0.4em; border-radius: 6px; }
+
+.muted { color: var(--ink-3); }
+.fine { font-size: 0.875rem; margin-top: 1.5rem; }
+.error { color: var(--danger); margin-top: 1rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nowrap { white-space: nowrap; }
+.right { text-align: right; }
+
+/* ---------- Buttons and inputs ---------- */
+.btn {
+  font: inherit; font-weight: 600;
+  background: var(--accent); color: var(--on-accent);
+  border: 0; border-radius: 999px; padding: 0.8rem 1.4rem; cursor: pointer;
+}
+.btn.small { padding: 0.5rem 1rem; font-size: 0.9rem; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.btn:focus-visible, .link:focus-visible, input:focus-visible, nav a:focus-visible, .brand:focus-visible {
+  outline: 3px solid var(--accent-ring); outline-offset: 2px;
+}
+.link {
+  font: inherit; font-size: 0.9rem; background: none; border: 0; color: var(--accent);
+  cursor: pointer; padding: 0.25rem 0.5rem; text-decoration: underline; text-underline-offset: 3px;
+}
+.link.danger { color: var(--danger); }
+
+input {
+  font: inherit; width: 100%; color: var(--ink);
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0.75rem 0.9rem;
+}
+label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.35rem; }
+
+/* ---------- Login ---------- */
+.login {
+  min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  gap: 1rem; width: min(100%, 26rem); margin: 0 auto;
+  padding: 2rem max(1.25rem, env(safe-area-inset-left, 0px)) 2rem max(1.25rem, env(safe-area-inset-right, 0px));
+}
+.login h1 { margin: 0; }
+.login form { display: grid; gap: 0.9rem; width: 100%; }
+.login .btn { justify-self: start; }
+.login-mark { width: 2.5rem; height: 2.5rem; color: var(--accent); }
+
+/* ---------- Shell ---------- */
+.top {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem;
+  padding: 1rem max(1.25rem, env(safe-area-inset-right, 0px)) 1rem max(1.25rem, env(safe-area-inset-left, 0px));
+  border-bottom: 1px solid var(--line-soft);
+}
+.brand { display: flex; align-items: center; gap: 0.6rem; color: var(--ink); text-decoration: none; font-family: var(--font-serif); font-size: 1.35rem; letter-spacing: -0.02em; font-variation-settings: 'SOFT' 100; border-radius: 8px; }
+.brand-mark { width: 1.6rem; height: 1.6rem; color: var(--accent); }
+nav { display: flex; gap: 0.25rem; margin-right: auto; }
+nav a { color: var(--ink-2); text-decoration: none; padding: 0.4rem 0.9rem; border-radius: 999px; font-weight: 500; }
+nav a[aria-current='page'] { background: var(--accent-soft); color: var(--ink); }
+.who { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.who-email { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 16rem; font-size: 0.9rem; }
+
+.content {
+  max-width: 1100px; margin: 0 auto;
+  padding: 2.25rem max(1.25rem, env(safe-area-inset-right, 0px)) 4rem max(1.25rem, env(safe-area-inset-left, 0px));
+}
+
+/* ---------- Overview ---------- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.9rem; margin-bottom: 0.9rem; }
+.stat { border-radius: var(--r-lg); padding: 1.25rem 1.4rem; display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.stat-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.stat-value { font-family: var(--font-serif); font-variation-settings: 'SOFT' 100; font-size: 3rem; line-height: 1.05; letter-spacing: -0.04em; }
+.stat-sub { font-size: 0.9rem; opacity: 0.8; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0.9rem; }
+
+.card { background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--r-lg); padding: 1.4rem; min-width: 0; }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.25rem; }
+.card-head.wrap { flex-wrap: wrap; align-items: center; }
+.tools { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+.tools input { width: 14rem; max-width: 100%; padding: 0.5rem 0.8rem; }
+
+.bars { display: flex; align-items: flex-end; gap: 0.35rem; height: 9rem; }
+.bar-col { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 0.35rem; }
+.bar-col .bar { width: 100%; border-radius: 6px 6px 3px 3px; }
+.bar-day { font-size: 0.7rem; color: var(--ink-3); height: 1rem; }
+
+/* ---------- Waitlist table ---------- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; padding: 0 0.75rem 0.6rem 0; }
+td { padding: 0.7rem 0.75rem 0.7rem 0; border-top: 1px solid var(--line-soft); font-size: 0.95rem; }
+td.email { overflow-wrap: anywhere; }
+
+@media (max-width: 560px) {
+  .who { width: 100%; justify-content: space-between; }
+  .who-email { max-width: 60%; }
+  nav { margin-right: 0; }
+}
+
+/* Waitlist rows become stacked cards on phones so emails stay readable */
+@media (max-width: 560px) {
+  thead { display: none; }
+  table, tbody { display: block; }
+  tr { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 0.75rem; padding: 0.8rem 0; border-top: 1px solid var(--line-soft); }
+  td { display: block; border: 0; padding: 0; }
+  td.email { grid-column: 1 / -1; }
+  td.right { text-align: right; }
+  .card-head h2 { width: 100%; }
+}

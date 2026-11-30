@@ -1,0 +1,95 @@
+.breathe {
+  padding-block: var(--section-y);
+  background: var(--deep);
+  color: var(--on-deep);
+}
+.breathe .eyebrow { color: var(--on-deep-2); }
+.breathe .eyebrow::before { background: var(--lilac); }
+.breathe :focus-visible { outline-color: var(--lilac); }
+
+.breathe__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.breathe h2 { margin-top: 1.25rem; max-width: 9em; }
+.breathe__text {
+  max-width: 26em;
+  margin-top: 1.5rem;
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+  color: var(--on-deep-2);
+}
+.breathe__btn {
+  margin-top: 2rem;
+  min-height: 3.5rem;
+  min-width: 9rem;
+  padding: 0 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lilac);
+  color: #1A1520;
+  font-family: var(--font-sans);
+  font-variation-settings: normal;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  transition: transform 0.2s, background 0.2s;
+}
+.breathe__btn:hover { background: #fff; }
+.breathe__btn:active { transform: scale(0.97); }
+
+/* ---------- The circle ---------- */
+
+.orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 28rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+.orb__ring {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid rgba(203, 189, 243, 0.45);
+  border-radius: 50%;
+}
+.orb__core {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--lilac);
+  transform: scale(0.52);
+  transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.orb--in   .orb__core { transform: scale(0.98); transition: transform 4s cubic-bezier(0.4, 0, 0.3, 1); }
+.orb--out  .orb__core { transform: scale(0.52); transition: transform 6s cubic-bezier(0.4, 0, 0.3, 1); }
+.orb--done .orb__core { transform: scale(0.72); background: var(--butter); }
+
+.orb__label {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.35rem;
+  justify-items: center;
+  text-align: center;
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: #1A1520;
+}
+.orb--idle .orb__label { color: var(--on-deep); }
+.orb__count {
+  font-family: var(--font-sans);
+  font-variation-settings: normal;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+@media (max-width: 860px) {
+  .breathe__grid { grid-template-columns: minmax(0, 1fr); }
+  .orb { width: min(100%, 22rem); }
+}
