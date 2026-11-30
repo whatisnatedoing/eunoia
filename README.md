@@ -23,7 +23,7 @@ eunoia/
 | Link | How |
 | --- | --- |
 | **One database** | All three apps use the same Supabase project. The website writes to `waitlist`, the app writes to `checkins`, the admin reads both through the server. |
-| **One set of people** | App users and the admin sign in with the same Supabase Auth (email + 6-digit code). The admin only lets in the emails listed in `ADMIN_EMAILS`. |
+| **One set of people** | App users and the admin both live in the same Supabase Auth. The app signs in with an emailed 6-digit code. The admin signs in with email + password, and only lets in the emails listed in `ADMIN_EMAILS`. |
 | **One look** | `brand/tokens.css` is the source. `npm run brand:sync` copies it into `apps/web` and `apps/admin`. `npm run brand:check` also checks the mobile app's colours still match. |
 | **One set of logos** | Edit the masters in `brand/source`, export to `brand/kit`. The mobile app keeps its own copies in `apps/mobile/assets` because Expo needs them inside the project. |
 | **Privacy line** | The admin never sees anyone's check-ins. It only gets counts from `admin_stats()`. What people feel and write stays between them and the app. |
@@ -37,9 +37,9 @@ npm run install:all           # installs web, admin and mobile
 **1. Supabase** (one project for everything)
 1. Create a project at supabase.com.
 2. SQL editor: paste and run `supabase/setup.sql`.
-3. Authentication > Email Templates > **Magic Link**: make sure it contains `{{ .Token }}` (e.g. `Your Eunoia code is {{ .Token }}`). The app and admin both sign in with this code.
-4. Authentication > Users > **Add user**: create your own admin account (tick "Auto confirm"). The admin login can't create accounts, on purpose.
-5. Settings > API: you'll need the project URL, the `anon` key, and the `service_role` key.
+3. Authentication > Users > **Add user**: create your own admin account with an email **and a password** (tick "Auto confirm"). The admin login can't create accounts, on purpose.
+4. **Before real users sign in to the app** you need custom SMTP (Authentication > Notifications > Emails > Set up SMTP; Resend, Postmark and similar work and need a domain you own). Supabase only lets you edit the email templates once SMTP is set up. Then edit the **Magic link** and **Confirm signup** templates so each contains `{{ .Token }}` (e.g. `Your Eunoia code is {{ .Token }}`), because the app signs in with that code. Until then the app works in device-only mode.
+5. Settings > API Keys: you'll need the project URL, the publishable (or legacy `anon`) key, and a secret (or legacy `service_role`) key.
 
 **2. Environment variables**
 
@@ -49,7 +49,7 @@ npm run install:all           # installs web, admin and mobile
 | `apps/admin` | Vercel env vars | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_EMAILS`, plus `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` |
 | `apps/mobile` | `apps/mobile/.env` | `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY` |
 
-The `service_role` key goes in server settings only (Vercel). Never in the app and never in anything starting with `VITE_` or `EXPO_PUBLIC_`.
+`SUPABASE_SERVICE_ROLE_KEY` takes a server key: in Supabase, Settings > API Keys > **Publishable and secret API keys** tab > Secret keys > `default` (starts with `sb_secret_`). The older `service_role` key from the **Legacy** tab also works. Either one goes in server settings only (Vercel). Never in the app and never in anything starting with `VITE_` or `EXPO_PUBLIC_`.
 
 **3. Vercel** (two projects from this one repo)
 - Import the repo twice. Set **Root Directory** to `apps/web` for the website and `apps/admin` for the admin. Framework: Vite. Each has its own `vercel.json`.
