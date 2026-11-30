@@ -56,14 +56,24 @@ export async function requireAdmin(req, res) {
   return email
 }
 
-/** Fetch against Supabase REST with the service-role key. */
+/**
+ * Headers for server-to-Supabase calls. Works with either kind of server key:
+ *  - new secret keys (sb_secret_...) go in `apikey` only; they are not JWTs, so they must not be sent as Bearer
+ *  - legacy service_role keys (a JWT) go in both
+ */
+export function serviceHeaders(key) {
+  return key.startsWith('sb_secret_')
+    ? { apikey: key }
+    : { apikey: key, Authorization: `Bearer ${key}` }
+}
+
+/** Fetch against Supabase REST with the server key. */
 export function rest(path, init = {}) {
   const { url, key } = env()
   return fetch(`${url}/rest/v1/${path}`, {
     ...init,
     headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
+      ...serviceHeaders(key),
       'Content-Type': 'application/json',
       ...(init.headers || {}),
     },

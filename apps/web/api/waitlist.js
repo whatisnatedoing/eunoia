@@ -4,7 +4,8 @@
  * Saves a waitlist email to Supabase. Runs as a Vercel serverless function.
  * Needs two environment variables in Vercel (Project Settings > Environment Variables):
  *   SUPABASE_URL                e.g. https://abcdxyz.supabase.co
- *   SUPABASE_SERVICE_ROLE_KEY   the service_role key (server only, never in the browser)
+ *   SUPABASE_SERVICE_ROLE_KEY   a server key: the new secret key (sb_secret_...) or the legacy service_role key.
+ *                               Server only, never in the browser.
  *
  * `botField` is a honeypot field that real people never see or fill in.
  */
@@ -39,7 +40,9 @@ export default async function handler(req, res) {
       method: 'POST',
       headers: {
         apikey: key,
-        Authorization: `Bearer ${key}`,
+        // New secret keys (sb_secret_...) aren't JWTs, so they go in `apikey` only.
+        // The older service_role key is a JWT and is also sent as Bearer.
+        ...(key.startsWith('sb_secret_') ? {} : { Authorization: `Bearer ${key}` }),
         'Content-Type': 'application/json',
         // Signing up twice is fine: ignore the duplicate and still say yes.
         Prefer: 'resolution=ignore-duplicates,return=minimal',
